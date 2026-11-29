@@ -1,0 +1,1573 @@
+/* ==========================================================================
+   CodeKids — Lovable.dev × NVIDIA.com Uyg'unlashgan Bosh sahifa (.lp)
+   - NVIDIA Carbon-Black (#050608) + Electric Green (#76B900)
+   - Lovable Luminous Aurora Mesh + Floating Workspace Capsule + Bento Grid
+   - NVIDIA 4-Slide Hero Progress Bar + Horizontal Carousel (< > + #76B900 bar)
+   Platforma ichidagi bolalar dizayniga (.hm va o'yinlarga) ta'sir qilmaydi.
+   ========================================================================== */
+
+#app:has(.lp) {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+body:has(.lp) {
+  background: #F7F8FA;
+  color: #0B0B0B;
+}
+
+body:has(.lp) #settings {
+  display: none;
+}
+
+.lp {
+  --nv-green: #76B900;
+  --nv-green-hover: #86D100;
+  --nv-black: #050608;
+  --nv-carbon: #0E1116;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0B0B0B;
+  background: #F7F8FA;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lp h1,
+.lp h2,
+.lp h3,
+.lp h4,
+.lp b,
+.lp strong,
+.lp button,
+.lp input,
+.lp a {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- 1. Sticky White Top Navbar ---------- */
+.lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.lp-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lp-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #0B0B0B;
+  flex-shrink: 0;
+}
+
+.lp-brand-name {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0B0B0B;
+}
+
+.lp-nv-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #0B0B0B;
+  color: var(--nv-green);
+  white-space: nowrap;
+}
+
+.lp-links {
+  display: none;
+  align-items: center;
+  gap: 14px;
+}
+
+.lp-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1F2937;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.lp-links a:hover {
+  color: #000000;
+}
+
+.lp-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-top-seg {
+  display: none;
+  background: #F3F4F6;
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid #E5E7EB;
+}
+
+.lp-top-seg button {
+  border: 0;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  color: #4B5563;
+  cursor: pointer;
+}
+
+.lp-top-seg button[aria-pressed="true"] {
+  background: #0B0B0B;
+  color: #FFFFFF;
+}
+
+.lp .lang-pill {
+  height: 36px;
+  min-width: 42px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+  color: #111827;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* NVIDIA × Lovable Buttons */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.lp-btn--nv {
+  background: var(--nv-green);
+  color: #000000;
+  border: 1px solid var(--nv-green);
+}
+
+.lp-btn--nv:hover {
+  background: var(--nv-green-hover);
+  border-color: var(--nv-green-hover);
+  transform: translateY(-1px);
+}
+
+.lp-btn--light {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #D1D5DB;
+}
+
+.lp-btn--light:hover {
+  background: #F3F4F6;
+}
+
+.lp-btn--dark-outline {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.lp-btn--dark-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #FFFFFF;
+}
+
+.lp-btn--lg {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+/* ---------- 2. NVIDIA Electric Green Top Announcement Ribbon ---------- */
+.lp-nv-ribbon {
+  background: var(--nv-green);
+  color: #000000;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lp-nv-ribbon-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-align: center;
+}
+
+.lp-nv-ribbon-tag {
+  background: #000000;
+  color: var(--nv-green);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.lp-nv-ribbon a {
+  color: #000000;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+/* ---------- 3. Carbon-Black Hero + Lovable Aurora + NVIDIA Bottom Tabs ---------- */
+.lp-hero-nv {
+  position: relative;
+  background:
+    radial-gradient(60% 55% at 74% 52%, rgba(118, 185, 0, 0.26) 0%, rgba(118, 185, 0, 0) 70%),
+    radial-gradient(50% 50% at 85% 75%, rgba(59, 102, 255, 0.28) 0%, rgba(59, 102, 255, 0) 70%),
+    radial-gradient(45% 45% at 55% 88%, rgba(236, 56, 152, 0.18) 0%, rgba(236, 56, 152, 0) 70%),
+    #050608;
+  color: #FFFFFF;
+  padding: 52px 24px 0;
+  overflow: hidden;
+  border-bottom: 1px solid #1F242D;
+}
+
+.lp-hero-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+  padding-bottom: 48px;
+}
+
+.lp-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.lp-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #D1D5DB;
+  text-transform: uppercase;
+}
+
+.lp-nv-square {
+  width: 9px;
+  height: 9px;
+  background: var(--nv-green);
+  display: inline-block;
+}
+
+.lp-hero-copy h1 {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+}
+
+.lp-hero-lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #9CA3AF;
+  max-width: 580px;
+}
+
+.lp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* Right Stage: Fusion Console (NVIDIA Telemetry + Lovable White Prompt Capsule) */
+.lp-fusion-console {
+  background: rgba(14, 18, 25, 0.86);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow:
+    0 28px 70px -12px rgba(0, 0, 0, 0.65),
+    0 0 40px -10px rgba(118, 185, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lp-fusion-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.lp-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.lp-fusion-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.lp-nv-live-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--nv-green);
+  background: rgba(118, 185, 0, 0.14);
+  border: 1px solid rgba(118, 185, 0, 0.35);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.lp-fusion-ide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.lp-fusion-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  background: #07090D;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #E5E7EB;
+}
+
+.lp-fusion-code .cm { color: #6B7280; }
+.lp-fusion-code .kw { color: var(--nv-green); font-weight: 700; }
+
+.lp-nv-chip {
+  padding: 1px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--nv-green);
+  background: rgba(118, 185, 0, 0.16);
+  color: #B8F533;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lp-nv-chip:hover {
+  background: rgba(118, 185, 0, 0.32);
+}
+
+.lp-fusion-arena {
+  background: linear-gradient(135deg, #0B0F17 0%, #111827 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92px;
+}
+
+.lp-arena-telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lp-arena-telemetry span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #6B7280;
+}
+
+.lp-arena-telemetry strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--nv-green);
+}
+
+.lp-arena-telemetry small {
+  font-size: 11.5px;
+  color: #9CA3AF;
+}
+
+.lp-nv-orb {
+  border-radius: 50%;
+  border: 2px solid var(--nv-green);
+  background: radial-gradient(circle at 35% 35%, #9BEC00, #3A5E00);
+  box-shadow: 0 0 26px rgba(118, 185, 0, 0.6);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: width 0.2s ease, height 0.2s ease, transform 0.12s ease;
+}
+
+.lp-nv-orb:active {
+  transform: scale(0.9);
+}
+
+.lp-nv-orb span {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+/* Lovable Floating White Prompt Capsule inside Hero Stage */
+.lp-lovable-bar {
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 7px 8px 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.lp-circle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #E5E7EB;
+  background: #F9FAFB;
+  color: #374151;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.lp-lovable-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 6px;
+  margin: 0;
+  min-height: 32px;
+  font-size: 14px;
+  color: #0B0B0B;
+}
+
+.lp-lovable-bar input:focus {
+  outline: none;
+  border: 0;
+}
+
+.lp-lovable-bar input::placeholder {
+  color: #6B7280;
+}
+
+.lp-mode-pill {
+  border: 0;
+  border-radius: 999px;
+  background: #F3F4F6;
+  color: #111827;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lp-nv-submit {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--nv-green);
+  color: #000000;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.lp-nv-submit:hover {
+  background: var(--nv-green-hover);
+  transform: scale(1.06);
+}
+
+/* NVIDIA Bottom 4-Slide Progress Tab Bar */
+.lp-nv-tabs {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 16px 0 24px;
+}
+
+.lp-nv-tab {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: #9CA3AF;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: color 0.15s ease;
+}
+
+.lp-nv-tab:hover {
+  color: #E5E7EB;
+}
+
+.lp-nv-tab-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #2A303C;
+  margin-bottom: 4px;
+  transition: background 0.2s ease;
+}
+
+.lp-nv-tab.is-active {
+  color: #FFFFFF;
+}
+
+.lp-nv-tab.is-active .lp-nv-tab-bar {
+  background: var(--nv-green);
+  box-shadow: 0 0 12px rgba(118, 185, 0, 0.7);
+}
+
+.lp-nv-tab-cat {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nv-green);
+}
+
+.lp-nv-tab-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- 4. Main Content Container ---------- */
+.lp-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 72px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 92px;
+}
+
+.lp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  scroll-margin-top: 84px;
+}
+
+.lp-kicker-green {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #4D7C0F;
+}
+
+.lp-dark-box .lp-kicker-green {
+  color: var(--nv-green);
+}
+
+.lp-sec-center {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lp-sec-center h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0B0B0B;
+}
+
+.lp-sec-center p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: #4B5563;
+}
+
+/* ---------- 5. Lovable 3-Column Bento Grid × NVIDIA Badges ---------- */
+.lp-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.lp-bento-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.lp-bento-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--nv-green);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.1);
+}
+
+.lp-bento-visual {
+  min-height: 184px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #F0FDF4 0%, #EFF6FF 55%, #FAF5FF 100%);
+  border: 1px solid #E5E7EB;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-bento-visual--dark {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(118, 185, 0, 0.25), transparent 60%),
+    #0B0E14;
+  border-color: #1F2937;
+}
+
+.lp-mock-window {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lp-mock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.lp-tag-green {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--nv-green);
+  color: #000000;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.lp-mock-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-code-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #F3F4F6;
+  color: #111827;
+  border-left: 3px solid var(--nv-green);
+}
+
+.lp-code-pill--indigo { border-left-color: #3B66FF; }
+.lp-code-pill--amber { border-left-color: #EC3898; }
+
+.lp-mini-ide {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #E5E7EB;
+}
+
+.lp-mini-ide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: #9CA3AF;
+}
+
+.lp-tag-live {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(118, 185, 0, 0.2);
+  color: var(--nv-green);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.lp-mini-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  background: #05070A;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-mini-code .kw { color: var(--nv-green); font-weight: 700; }
+.lp-mini-code .fn { color: #60A5FA; }
+
+.lp-mini-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lp-mini-score {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: #9CA3AF;
+}
+
+.lp-mini-score b { color: #FFFFFF; }
+
+.lp-mock-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lp-mock-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.lp-mock-row i {
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--nv-green), #3B66FF);
+}
+
+.lp-bento-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-card-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #4D7C0F;
+}
+
+.lp-bento-copy h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0B0B0B;
+}
+
+.lp-bento-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4B5563;
+}
+
+/* ---------- 6. NVIDIA Signature 2-Column Domain Carousel ---------- */
+.lp-nv-domain {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 24px;
+  padding: 32px 24px;
+}
+
+.lp-nv-domain-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lp-nv-domain-left h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0B0B0B;
+}
+
+.lp-nv-domain-left p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4B5563;
+}
+
+.lp-curr-switch {
+  display: inline-flex;
+  background: #F3F4F6;
+  padding: 4px;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.lp-curr-switch button {
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: transparent;
+  color: #4B5563;
+  cursor: pointer;
+}
+
+.lp-curr-switch button[aria-pressed="true"] {
+  background: #0B0B0B;
+  color: #FFFFFF;
+}
+
+.lp-nv-quicklinks {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lp-nv-ql-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0B0B0B;
+}
+
+.lp-nv-ql-title svg {
+  color: var(--nv-green);
+}
+
+.lp-nv-quicklinks a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1F2937;
+  text-decoration: none;
+}
+
+.lp-nv-quicklinks a:hover {
+  color: #4D7C0F;
+  text-decoration: underline;
+}
+
+.lp-nv-domain-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lp-nv-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lp-nv-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6B7280;
+}
+
+.lp-nv-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.lp-nv-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--nv-green);
+  color: #000000;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.lp-nv-arrow:hover {
+  background: var(--nv-green-hover);
+  transform: translateY(-1px);
+}
+
+.lp-nv-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.lp-nv-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-nv-card {
+  flex: 0 0 270px;
+  scroll-snap-align: start;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lp-nv-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.1);
+}
+
+.lp-nv-card-banner {
+  height: 92px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(118, 185, 0, 0.45), transparent 65%),
+    #0B0E14;
+  color: #FFFFFF;
+}
+
+.lp-nv-card-banner--blue {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(59, 102, 255, 0.5), transparent 65%),
+    #0B0E14;
+}
+
+.lp-nv-card-banner--purple {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(236, 56, 152, 0.45), transparent 65%),
+    #0B0E14;
+}
+
+.lp-nv-card-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.lp-nv-card-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #E5E7EB;
+}
+
+.lp-nv-card-status.is-live {
+  background: var(--nv-green);
+  color: #000000;
+}
+
+.lp-nv-card-body {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.lp-nv-card-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #6B7280;
+}
+
+.lp-nv-card-body h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0B0B0B;
+}
+
+.lp-nv-card-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4B5563;
+  flex: 1;
+}
+
+.lp-nv-card-link {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0B0B0B;
+  text-decoration: none;
+}
+
+.lp-nv-card-link svg {
+  color: var(--nv-green);
+}
+
+/* NVIDIA Horizontal Progress Track */
+.lp-nv-progress {
+  width: 100%;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lp-nv-progress-thumb {
+  height: 100%;
+  background: var(--nv-green);
+  transition: width 0.2s ease;
+}
+
+/* ---------- 7. Obsidian Dark 4-Stage Methodology Box ---------- */
+.lp-dark-box {
+  background:
+    radial-gradient(55% 65% at 88% 20%, rgba(118, 185, 0, 0.2), transparent 65%),
+    radial-gradient(55% 65% at 75% 85%, rgba(59, 102, 255, 0.2), transparent 65%),
+    #07090D;
+  color: #FFFFFF;
+  border-radius: 28px;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  border: 1px solid #1F2937;
+}
+
+.lp-dark-head {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lp-dark-head h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lp-dark-head p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #9CA3AF;
+}
+
+.lp-dark-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.lp-dark-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lp-dark-tab {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid transparent;
+  border-radius: 12px;
+  padding: 15px 18px;
+  color: #9CA3AF;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+
+.lp-dark-tab.is-active {
+  background: rgba(118, 185, 0, 0.09);
+  border-color: rgba(118, 185, 0, 0.35);
+  border-left-color: var(--nv-green);
+  color: #FFFFFF;
+}
+
+.lp-dark-tab-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-dark-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--nv-green);
+}
+
+.lp-dark-tab b {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.lp-dark-tab p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #9CA3AF;
+}
+
+.lp-stage-glass {
+  width: 100%;
+  background: #0E121A;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lp-stage-glass-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--nv-green);
+}
+
+.lp-stage-pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #050608;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #E5E7EB;
+  overflow-x: auto;
+}
+
+.lp-stage-glass-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lp-stage-metric {
+  font-size: 12.5px;
+  color: #9CA3AF;
+}
+
+/* ---------- 8. Big Impact Numbers ---------- */
+.lp-numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 2px solid #0B0B0B;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.lp-num-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lp-num-item strong {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #0B0B0B;
+}
+
+.lp-num-item span {
+  font-size: 14px;
+  color: #4B5563;
+}
+
+/* ---------- 9. NVIDIA Pitch-Black Footer + #76B900 Links + White Legal Strip ---------- */
+.lp-nv-footer {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(118, 185, 0, 0.22), transparent 70%),
+    #050608;
+  color: #FFFFFF;
+  margin-top: auto;
+}
+
+.lp-nv-footer-cta {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lp-nv-footer-cta h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lp-nv-footer-cta p {
+  margin: 0;
+  font-size: 16px;
+  color: #9CA3AF;
+}
+
+.lp-bottom-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.lp-nv-footer-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px 24px 52px;
+  border-top: 1px solid #1F242D;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.lp-nv-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lp-nv-footer-col h4 {
+  margin: 0 0 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #2A303C;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.lp-nv-footer-col a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nv-green);
+  text-decoration: none;
+}
+
+.lp-nv-footer-col a:hover {
+  color: var(--nv-green-hover);
+  text-decoration: underline;
+}
+
+/* White Legal Strip (NVIDIA Signature Bottom Bar) */
+.lp-nv-legal {
+  background: #FFFFFF;
+  color: #111827;
+  border-top: 1px solid #E5E7EB;
+}
+
+.lp-nv-legal-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: #4B5563;
+}
+
+.lp-nv-legal-links {
+  display: flex;
+  gap: 18px;
+}
+
+.lp-nv-legal-links a {
+  color: #111827;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lp-nv-legal-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (min-width: 920px) {
+  .lp-links {
+    display: inline-flex;
+  }
+  .lp-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+  }
+  .lp-nv-tabs {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .lp-bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lp-nv-domain {
+    grid-template-columns: 320px minmax(0, 1fr);
+    padding: 40px;
+  }
+  .lp-dark-box {
+    padding: 48px;
+  }
+  .lp-dark-split {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 40px;
+  }
+  .lp-numbers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .lp-nv-footer-main {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Platforma ichidagi o'quvchi xonasi (.hm / home.js) uchun saqlangan
+   Kids/Teen almashtirgich va trek kartochkalari (bolalarga mos dizayn)
+   ========================================================================== */
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--milk);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.mode-switch button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .18s ease;
+}
+
+.mode-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--milk);
+  box-shadow: 0 2px 8px rgba(59, 47, 47, .15);
+}
+
+.mode-switch button[data-mode="teen"][aria-pressed="true"] {
+  background: #2D3250;
+  color: #FFE49E;
+}
+
+.lp-tracks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.lp-track {
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 26px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .15s ease, border-color .15s ease;
+}
+
+.lp-track:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+}
+
+.lp-track-ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.lp-track-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.lp-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lp-track-body b { font-size: 19px; }
+.lp-track-body span { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
+
+.lp-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.lp-pill--soon {
+  background: var(--milk);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .lp-tracks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -21,13 +21,14 @@ const svg = (k, s = 20) => `<svg aria-hidden="true" width="${s}" height="${s}" v
 const field = (id, label, icon, attrs, extra = '') => `<div class="au-f"><label for="${id}">${label}</label>
   <div class="au-in">${svg(icon)}<input id="${id}" ${attrs}>${extra}</div></div>`;
 
-/** @param {HTMLElement} root @param {()=>void} onDone @returns {()=>void} */
-export function mountAuth(root, onDone) {
-  let mode = 'login';
+/** @param {HTMLElement} root @param {()=>void} onDone @param {{mode?:'login'|'register'}} [opts] @returns {()=>void} */
+export function mountAuth(root, onDone, opts = {}) {
+  let mode = opts.mode === 'register' ? 'register' : 'login';
   let role = 'student';
   const view = html(`
     <section class="au">
       <div class="au-hero">
+        <a href="#/" class="btn btn--ghost" style="align-self:flex-start;min-height:40px;padding:0 16px;font-size:15px">← ${t('lp.aboutBtn')}</a>
         <div class="au-logo">${svg('logo', 38)}</div>
         <div class="au-name">CodeKids</div>
         <div class="au-tag">${t('au.tag')}</div>

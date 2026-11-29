@@ -11,6 +11,7 @@ import { api } from '../../core/api.js';
 import { connectSocket, emitAck } from '../../core/socket.js';
 import { getUser } from '../../core/state.js';
 import { PROGRESS_INTERVAL_MS } from '../../core/config.js';
+import { sameChar } from '../../core/chars.js';
 import { showError, toast, friendlyMessage } from '../../core/toast.js';
 import { html, esc } from '../../utils/dom.js';
 import { formatTime, round } from '../../utils/format.js';
@@ -309,8 +310,10 @@ export async function mountTyping(root, { mode = 'solo', contentId, language = '
     if (race && !raceGo) { input.value = ''; return; } // 3-2-1 tugaguncha yozib bo'lmaydi
     const v = input.value;
     let m = 0;
-    while (m < v.length && m < target.length && v[m] === target[m]) m++;
-    if (m < v.length) { input.value = v.slice(0, m); shake(); }
+    while (m < v.length && m < target.length && sameChar(v[m], target[m])) m++;
+    // Klaviatura bergan tire/apostrof turini matndagi belgi bilan almashtiramiz (server ham to'g'ri sanaydi)
+    if (m < v.length) { input.value = target.slice(0, m); shake(); }
+    else if (v !== target.slice(0, m)) input.value = target.slice(0, m);
     if (!startTs) startTimers();
     paint(input.value);
     persist();

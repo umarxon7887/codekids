@@ -1,7 +1,9 @@
-/** @file O'quvchi bosh sahifasi: Typing Race, Typing darslari, xonaga kirish, IT darslari, Kibi labirinti. */
+/** @file O'quvchi bosh sahifasi: Kids / Teen rejimi, Typing Race, Typing darslari, xonaga kirish, IT darslari, Kibi labirinti, Python o'yinlari. */
 import '../styles/home.css';
+import '../styles/landing.css';
 import { auth, api } from '../core/api.js';
 import { disconnectSocket } from '../core/socket.js';
+import { getAgeMode, setAgeMode } from '../core/settings.js';
 import { toast } from '../core/toast.js';
 import { html, esc } from '../utils/dom.js';
 import { coinSvg } from './tl/coin.js';
@@ -27,18 +29,85 @@ function klText(user) {
 
 export function mountHome(root, user, reroute) {
   const name = user.nickname || t('app.friend');
+  let ageMode = getAgeMode();
   const view = html(`
-    <section class="hm">
+    <section class="hm" data-mode="${ageMode}">
       <header class="hm-top">
-        <div class="hm-brand"><span class="hm-logo">${svg('logo', 22, 2.2)}</span>CodeKids</div>
+        <div class="hm-brand">
+          <span class="hm-logo">${svg('logo', 22, 2.2)}</span>CodeKids
+          <a class="hm-about-link" href="#/welcome">${t('lp.aboutBtn')}</a>
+        </div>
         <div class="hm-right">
+          <div class="mode-switch" role="group" aria-label="${t('mode.switchLabel')}">
+            <button type="button" data-mode="kids" aria-pressed="${ageMode === 'kids'}">🐣 ${t('mode.kidsShort')}</button>
+            <button type="button" data-mode="teen" aria-pressed="${ageMode === 'teen'}">🚀 ${t('mode.teenShort')}</button>
+          </div>
           ${langButton()}
           <a class="ck-coins hm-coins" href="#/typing-lessons" title="${t('home.coins')}" hidden>${coinSvg(22)}<b>0</b><span class="sr">coin</span></a>
           <button class="hm-me" id="me"><span class="hm-ava">${esc(name[0].toUpperCase())}</span>${esc(name)}</button>
           <button class="btn btn--ghost hm-out hm-out--top" data-out>${t('app.logout')}</button>
         </div>
       </header>
-      <div class="hm-hi"><h1>${t('home.hi', { name: esc(name) })}</h1><p>${t('home.today')}</p></div>
+      <div class="hm-hi">
+        <h1 id="hm-greeting">${ageMode === 'teen' ? t('home.teenHi', { name: esc(name) }) : t('home.hi', { name: esc(name) })}</h1>
+        <p id="hm-sub">${ageMode === 'teen' ? t('home.pyLabSub') : t('home.today')}</p>
+      </div>
+      <div class="hm-teen-sec" id="teen-sec" ${ageMode === 'teen' ? '' : 'hidden'}>
+        <div class="hm-teen-head">
+          <h2>🐍 ${t('home.pyLabTitle')}</h2>
+        </div>
+        <div class="lp-tracks">
+          <div class="lp-track">
+            <span class="lp-track-ic" style="background:#FFE4E6">🎯</span>
+            <div class="lp-track-body">
+              <div class="lp-track-top"><b>1. ${t('lp.pyGame1')}</b><span class="lp-pill">${t('lp.readyTag')}</span></div>
+              <span>${t('lp.pyGame1Topic')}</span>
+            </div>
+          </div>
+          <div class="lp-track">
+            <span class="lp-track-ic" style="background:#E0F2FE">🏓</span>
+            <div class="lp-track-body">
+              <div class="lp-track-top"><b>2. ${t('lp.pyGame2')}</b><span class="lp-pill lp-pill--soon">${t('lp.soonTag')}</span></div>
+              <span>${t('lp.pyGame2Topic')}</span>
+            </div>
+          </div>
+          <div class="lp-track">
+            <span class="lp-track-ic" style="background:#FEF3C7">🐦</span>
+            <div class="lp-track-body">
+              <div class="lp-track-top"><b>3. ${t('lp.pyGame3')}</b><span class="lp-pill lp-pill--soon">${t('lp.soonTag')}</span></div>
+              <span>${t('lp.pyGame3Topic')}</span>
+            </div>
+          </div>
+          <div class="lp-track">
+            <span class="lp-track-ic" style="background:#DCFCE7">🐍</span>
+            <div class="lp-track-body">
+              <div class="lp-track-top"><b>4. ${t('lp.pyGame4')}</b><span class="lp-pill lp-pill--soon">${t('lp.soonTag')}</span></div>
+              <span>${t('lp.pyGame4Topic')}</span>
+            </div>
+          </div>
+          <div class="lp-track">
+            <span class="lp-track-ic" style="background:#F3E8FF">🚗</span>
+            <div class="lp-track-body">
+              <div class="lp-track-top"><b>5. ${t('lp.pyGame5')}</b><span class="lp-pill lp-pill--soon">${t('lp.soonTag')}</span></div>
+              <span>${t('lp.pyGame5Topic')}</span>
+            </div>
+          </div>
+          <div class="lp-track">
+            <span class="lp-track-ic" style="background:#E0E7FF">👾</span>
+            <div class="lp-track-body">
+              <div class="lp-track-top"><b>6. ${t('lp.pyGame6')}</b><span class="lp-pill lp-pill--soon">${t('lp.soonTag')}</span></div>
+              <span>${t('lp.pyGame6Topic')}</span>
+            </div>
+          </div>
+          <div class="lp-track">
+            <span class="lp-track-ic" style="background:#FFEDD5">🏰</span>
+            <div class="lp-track-body">
+              <div class="lp-track-top"><b>7. ${t('lp.pyGame7')}</b><span class="lp-pill lp-pill--soon">${t('lp.soonTag')}</span></div>
+              <span>${t('lp.pyGame7Topic')}</span>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="hm-cards">
         <a class="hm-card" href="#/typing" style="background:var(--sky)">
           <span class="hm-ic" style="color:#1F5C8A">${svg('kb')}</span>
@@ -73,6 +142,18 @@ export function mountHome(root, user, reroute) {
   const $ = (s) => view.querySelector(s);
   const logout = async () => { await auth.logout(); disconnectSocket(); reroute(); };
   view.querySelectorAll('[data-out]').forEach((b) => { b.onclick = logout; });
+  view.querySelectorAll('[data-mode]').forEach((b) => {
+    b.onclick = () => {
+      ageMode = b.dataset.mode;
+      setAgeMode(ageMode);
+      view.dataset.mode = ageMode;
+      view.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === ageMode)));
+      $('#teen-sec').hidden = ageMode !== 'teen';
+      const curName = $('#me').textContent.slice(1) || name;
+      $('#hm-greeting').textContent = ageMode === 'teen' ? t('home.teenHi', { name: curName }) : t('home.hi', { name: curName });
+      $('#hm-sub').textContent = ageMode === 'teen' ? t('home.pyLabSub') : t('home.today');
+    };
+  });
   $('#join').onsubmit = (e) => {
     e.preventDefault();
     const c = $('#code').value.trim().toUpperCase();

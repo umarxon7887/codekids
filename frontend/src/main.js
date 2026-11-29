@@ -60,9 +60,15 @@ function home(root, user) {
 
 async function render({ path, query }) {
   if (path === '/guest') return (await import('./games/typing/lobby.js')).mountTypingLobby(app, { guest: true });
+  if (path === '/welcome' || path === '/about') return (await import('./ui/landing.js')).mountLanding(app);
 
   const user = getAccessToken() && getUser();
-  if (!user) return mountAuth(app, route);
+  if (!user) {
+    if (path === '/login') return mountAuth(app, () => { location.hash = '#/'; route(); }, { mode: 'login' });
+    if (path === '/register') return mountAuth(app, () => { location.hash = '#/'; route(); }, { mode: 'register' });
+    return (await import('./ui/landing.js')).mountLanding(app);
+  }
+  if (path === '/login' || path === '/register') { location.hash = '#/'; return () => {}; }
 
   const teacherOnly = path === '/teacher' || path.startsWith('/host/');
   if (teacherOnly && user.role !== 'teacher') { location.hash = '#/'; return () => {}; }

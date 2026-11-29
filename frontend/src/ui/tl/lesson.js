@@ -11,12 +11,10 @@ import { coinSvg, coinPill } from './coin.js';
 import { ic, starsRow, keyboardHtml, highlightKey, fingerHint } from './common.js';
 import { t } from '../../i18n/index.js';
 import { BASE_URL } from '../../core/config.js';
+import { normChar } from '../../core/chars.js';
 
 const STEP_NAME = { keys: t('tl.s.keys'), words: t('tl.s.words'), text: t('tl.s.text') };
 const COIN_REASON = { lesson: t('tl.c.lesson'), exam: t('tl.c.exam'), star: t('tl.c.star'), daily: t('tl.c.daily') };
-// Turli klaviaturalardagi apostrof va qo'shtirnoq turlari oddiy belgiga keltiriladi
-const NORMALIZE = { '’': "'", '‘': "'", 'ʻ': "'", 'ʼ': "'", '`': "'", '“': '"', '”': '"', '«': '"', '»': '"' };
-const norm = (c) => NORMALIZE[c] || c;
 
 /**
  * @param {HTMLElement} root
@@ -139,14 +137,14 @@ export async function mountTypingLesson(root, lessonId) {
 
     function press(raw) {
       if (done) return;
-      const c = norm(raw);
+      const c = normChar(raw);
       if (!startedAt) {
         startedAt = Date.now();
         began = api.post(`/typing-lessons/attempts/${a.attempt_id}/steps/${i}/begin`);
         began.catch(() => {}); // xato submit paytida ko'rsatiladi
         tick = setInterval(live, 500);
       }
-      if (c === text[pos]) {
+      if (c === normChar(text[pos])) {
         pos += 1;
         paint();
         if (pos === text.length) finishStep();

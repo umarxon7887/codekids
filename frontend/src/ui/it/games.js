@@ -5,6 +5,7 @@
  */
 import { BASE_URL } from '../../core/config.js';
 import { esc } from '../../utils/dom.js';
+import { sameChar } from '../../core/chars.js';
 import { ic } from './common.js';
 import { t } from '../../i18n/index.js';
 
@@ -207,7 +208,7 @@ export function typingUi(ex) {
       lock() {},
     };
   }
-  const same = (a, b) => (ex.case_sensitive ? a === b : a.toLowerCase() === b.toLowerCase());
+  const same = (a, b) => (ex.case_sensitive ? sameChar(a, b) : sameChar(a.toLowerCase(), b.toLowerCase()));
   let el;
   let input;
   let ready;

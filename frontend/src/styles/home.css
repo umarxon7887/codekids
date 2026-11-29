@@ -43,3 +43,9 @@ body:has(.hm) #settings, body:has(.au) #settings { display: none; }
 .hm-coins[hidden] { display: none; }
 .hm-coins .ck-coin { display: block; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hm-about-link { font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); margin-left: 4px; }
+.hm-about-link:hover { border-color: var(--ink); color: var(--ink); }
+.hm-teen-sec { display: flex; flex-direction: column; gap: 14px; background: linear-gradient(135deg, #1E2238 0%, #2B3152 100%); color: #F8FAFC; padding: 24px; border-radius: 32px; }
+.hm-teen-head h2 { margin: 0; font-size: 24px; color: #FFE49E; }
+.hm-top { flex-wrap: wrap; }
+.hm-right { flex-wrap: wrap; }
