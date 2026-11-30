@@ -38,6 +38,9 @@ export default {
   'home.klD': ['Bloklar bilan kod yoz, 50 daraja', 'Собери код из блоков, 50 уровней'],
   'home.klProgress': ['{done}/50 daraja · {stars} yulduz', 'Уровней: {done}/50 · звёзд: {stars}'],
   'home.code6': ['Kod 6 ta belgidan iborat', 'Код состоит из 6 символов'],
+  'home.myStats': ['Mening natijalarim', 'Мои успехи'],
+  'home.coinsD': ["Darslar va o'yinlardan", 'За уроки и игры'],
+  'home.nextTl': ['Typing darslarida {n}-darsing seni kutyapti!', 'Урок печати №{n} ждёт тебя!'],
 
   'au.tag': ["O'yin orqali mantiqiy fikrlashni o'rgan", 'Учись логически мыслить через игру'],
   'au.login': ['Kirish', 'Вход'],

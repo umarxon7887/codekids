@@ -8,6 +8,9 @@ import { toast } from '../core/toast.js';
 import { html, esc } from '../utils/dom.js';
 import { coinSvg } from './tl/coin.js';
 import { t, langButton, getLang } from '../i18n/index.js';
+import { BASE_URL } from '../core/config.js';
+
+const img = (p) => `${BASE_URL}${p}`;
 
 const P = {
   logo: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
@@ -25,6 +28,11 @@ function klText(user) {
   const done = Object.keys(best).length;
   const stars = Object.values(best).reduce((a, b) => a + (Number(b) || 0), 0);
   return done ? t('home.klProgress', { done, stars }) : t('home.klD');
+}
+function klNums(user) {
+  let best = {};
+  try { best = JSON.parse(localStorage.getItem(`ck_kl_${user?.id ?? 'guest'}`) || '{}') || {}; } catch { /* */ }
+  return { done: Object.keys(best).length, stars: Object.values(best).reduce((a, b) => a + (Number(b) || 0), 0) };
 }
 
 export function mountHome(root, user, reroute) {
@@ -48,9 +56,33 @@ export function mountHome(root, user, reroute) {
           <button class="btn btn--ghost hm-out hm-out--top" data-out>${t('app.logout')}</button>
         </div>
       </header>
-      <div class="hm-hi">
-        <h1 id="hm-greeting">${ageMode === 'teen' ? t('home.teenHi', { name: esc(name) }) : t('home.hi', { name: esc(name) })}</h1>
-        <p id="hm-sub">${ageMode === 'teen' ? t('home.pyLabSub') : t('home.today')}</p>
+      <div class="hm-toprow">
+        <div class="hm-hi">
+          <div class="hm-hi-txt">
+            <h1 id="hm-greeting">${ageMode === 'teen' ? t('home.teenHi', { name: esc(name) }) : t('home.hi', { name: esc(name) })}</h1>
+            <p id="hm-sub">${ageMode === 'teen' ? t('home.pyLabSub') : t('home.today')}</p>
+            <span class="hm-bubble" data-bubble hidden></span>
+          </div>
+          <img class="hm-hi-kibi" src="${img('it/kibi/salom.webp')}" alt="" loading="lazy">
+        </div>
+        <aside class="hm-stats" aria-label="${t('home.myStats')}">
+          <h2>${t('home.myStats')}</h2>
+          <a class="hm-st" href="#/typing-lessons">
+            <span class="hm-st-ic" style="background:#FFF1C9">${coinSvg(30)}</span>
+            <b>${t('home.coins')}</b><span class="hm-st-coins" data-st-coins>0</span>
+            <small class="hm-st-sub">${t('home.coinsD')}</small>
+          </a>
+          <a class="hm-st" href="#/typing-lessons">
+            <span class="hm-st-ic" style="background:var(--butter);color:#6B4E00">${svg('kb', 22)}</span>
+            <b>${t('home.tl')}</b><small data-st-tl>0 / 30</small>
+            <span class="hm-st-bar"><i data-st-tlbar style="width:0%"></i></span>
+          </a>
+          <a class="hm-st" href="#/kod-labirint">
+            <span class="hm-st-ic" style="background:var(--peach)"><img src="${img('kl/kibi-head.webp')}" alt="" width="30" height="30"></span>
+            <b>${t('home.kl')}</b><small data-st-kl>0 / 50 · ⭐ 0</small>
+            <span class="hm-st-bar"><i data-st-klbar style="width:0%"></i></span>
+          </a>
+        </aside>
       </div>
       <div class="hm-teen-sec" id="teen-sec" ${ageMode === 'teen' ? '' : 'hidden'}>
         <div class="hm-teen-head">
@@ -109,32 +141,49 @@ export function mountHome(root, user, reroute) {
         </div>
       </div>
       <div class="hm-cards">
-        <a class="hm-card" href="#/typing" style="background:var(--sky)">
-          <span class="hm-ic" style="color:#1F5C8A">${svg('kb')}</span>
-          <b>Typing Race</b><span class="d" style="color:#3F5566">${t('home.raceD')}</span>
-          <span class="hm-go">${t('home.start')}</span>
+        <a class="hm-card hm-c-race" href="#/typing" style="background:var(--sky)">
+          <img class="hm-art" src="${img('cars/car-01.webp')}" alt="" loading="lazy">
+          <span class="hm-body">
+            <span class="hm-ic" style="color:#1F5C8A">${svg('kb')}</span>
+            <b>Typing Race</b><span class="d" style="color:#3F5566">${t('home.raceD')}</span>
+            <span class="hm-go">${t('home.start')}</span>
+          </span>
         </a>
-        <a class="hm-card" href="#/typing-lessons" style="background:var(--butter)">
-          <span class="hm-row"><span class="hm-ic">${coinSvg(34)}</span><span class="hm-new" style="color:#7A5A00">${t('home.new')}</span></span>
-          <b>${t('home.tl')}</b><span class="d" data-tl style="color:#6B4E00">${t('home.tlD')}</span>
-          <span class="hm-go">${t('home.toLessons')}</span>
+        <a class="hm-card hm-c-tl" href="#/typing-lessons" style="background:var(--butter)">
+          <img class="hm-art" src="${img('coin/coin-256.webp')}" alt="" loading="lazy">
+          <span class="hm-body">
+            <span class="hm-row"><span class="hm-ic">${coinSvg(34)}</span><span class="hm-new" style="color:#7A5A00">${t('home.new')}</span></span>
+            <b>${t('home.tl')}</b><span class="d" data-tl style="color:#6B4E00">${t('home.tlD')}</span>
+            <span class="hm-mbar"><i data-tlbar style="width:0%"></i></span>
+            <span class="hm-go">${t('home.toLessons')}</span>
+          </span>
         </a>
-        <form class="hm-card" id="join" style="background:var(--mint)" novalidate>
-          <span class="hm-ic" style="color:#1F5C41">${svg('maze')}</span>
-          <b>${t('home.join')}</b><span class="d" style="color:#335646">${t('home.joinD')}</span>
-          <div class="hm-join">
-            <input id="code" maxlength="6" placeholder="${t('home.codePh')}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="${t('home.codeLabel')}">
-            <button class="btn" type="submit">${t('home.enter')}</button>
+        <form class="hm-card hm-c-join" id="join" style="background:var(--mint)" novalidate>
+          <div class="hm-body">
+            <span class="hm-ic" style="color:#1F5C41">${svg('maze')}</span>
+            <b>${t('home.join')}</b><span class="d" style="color:#335646">${t('home.joinD')}</span>
+            <div class="hm-join">
+              <input id="code" maxlength="6" placeholder="${t('home.codePh')}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="${t('home.codeLabel')}">
+              <button class="btn" type="submit">${t('home.enter')}</button>
+            </div>
           </div>
         </form>
-        <a class="hm-card" href="#/kod-labirint" style="background:var(--peach)">
-          <span class="hm-row"><span class="hm-ic" style="color:#2F63C9">${svg('blocks')}</span><span class="hm-new" style="color:#2F63C9">${t('home.new')}</span></span>
-          <b>${t('home.kl')}</b><span class="d" data-kl style="color:#3F5566">${klText(user)}</span>
-          <span class="hm-go">${t('home.start')}</span>
+        <a class="hm-card hm-c-kl" href="#/kod-labirint" style="background:var(--peach)">
+          <img class="hm-art" src="${img('kl/kibi-front.webp')}" alt="" loading="lazy">
+          <span class="hm-body">
+            <span class="hm-row"><span class="hm-ic" style="color:#2F63C9">${svg('blocks')}</span><span class="hm-new" style="color:#2F63C9">${t('home.new')}</span></span>
+            <b>${t('home.kl')}</b><span class="d" data-kl style="color:#3F5566">${klText(user)}</span>
+            <span class="hm-go">${t('home.start')}</span>
+          </span>
         </a>
-        <button class="hm-card" id="it" style="background:var(--lav)">
-          <span class="hm-row"><span class="hm-ic" style="color:#5B45B0">${svg('term')}</span><span class="hm-new">${t('home.new')}</span></span>
-          <b>${t('home.it')}</b><span class="d" style="color:#4A3D80">${t('home.itD')}</span>
+        <button class="hm-card hm-c-it" id="it" style="background:var(--lav)">
+          <img class="hm-art" src="${img('it/kibi/tushuntirish.webp')}" alt="" loading="lazy">
+          <span class="hm-body">
+            <span class="hm-row"><span class="hm-ic" style="color:#5B45B0">${svg('term')}</span><span class="hm-new">${t('home.new')}</span></span>
+            <b>${t('home.it')}</b><span class="d" style="color:#4A3D80">${t('home.itD')}</span>
+            <span class="hm-chips" data-it-chips></span>
+            <span class="hm-go hm-go--desk">${t('home.start')}</span>
+          </span>
         </button>
       </div>
       <button class="btn btn--ghost hm-out" data-out>${t('app.logout')}</button>
@@ -172,6 +221,12 @@ export function mountHome(root, user, reroute) {
       },
     });
   };
+  const fillKl = () => {
+    const k = klNums(user);
+    $('[data-st-kl]').textContent = `${k.done} / 50 · ⭐ ${k.stars}`;
+    $('[data-st-klbar]').style.width = `${Math.min(100, Math.round((k.done / 50) * 100))}%`;
+  };
+  fillKl();
   root.replaceChildren(view);
   // Coinlar va darslar holati (sahifa yuklanishini kutmasdan)
   api.get('/typing-lessons', { query: { lang: getLang() } }).then(({ stats }) => {
@@ -179,11 +234,29 @@ export function mountHome(root, user, reroute) {
     pill.querySelector('b').textContent = String(stats.coins);
     pill.hidden = false;
     $('[data-tl]').textContent = stats.done ? t('home.tlProgress', stats) : t('home.tlD');
+    const total = Number(stats.total) || 0;
+    const done = Number(stats.done) || 0;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    $('[data-st-coins]').textContent = String(stats.coins ?? 0);
+    $('[data-st-tl]').textContent = `${done} / ${total}`;
+    $('[data-st-tlbar]').style.width = `${pct}%`;
+    $('[data-tlbar]').style.width = `${pct}%`;
+    if (total && done < total) {
+      const b = $('[data-bubble]');
+      b.textContent = t('home.nextTl', { n: done + 1 });
+      b.hidden = false;
+    }
   }).catch(() => {});
   // Kibi labirinti progressi serverdan (o'yin ichidagi nusxa ham yangilanadi)
   api.get('/kodlab').then(({ progress }) => {
     try { localStorage.setItem(`ck_kl_${user?.id ?? 'guest'}`, JSON.stringify(progress)); } catch { /* */ }
     $('[data-kl]').textContent = klText(user);
+    fillKl();
+  }).catch(() => {});
+  // IT darslari: bo'lim (eshik) nomlari chiplar sifatida
+  api.get('/it/path').then(({ sections }) => {
+    const box = $('[data-it-chips]');
+    box.innerHTML = (sections || []).slice(0, 6).map((s) => `<span>${esc(s.title)}</span>`).join('');
   }).catch(() => {});
   return () => {};
 }

@@ -49,3 +49,71 @@ body:has(.hm) #settings, body:has(.au) #settings { display: none; }
 .hm-teen-head h2 { margin: 0; font-size: 24px; color: #FFE49E; }
 .hm-top { flex-wrap: wrap; }
 .hm-right { flex-wrap: wrap; }
+
+/* ===== Kompyuter ko'rinishi v2 (2026-11-29): salomlashish + natijalar paneli + bento kartochkalar ===== */
+.hm-body { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; width: 100%; }
+.hm-c-join .hm-body { align-items: stretch; }
+.hm-c-join .hm-body > .hm-ic { align-self: flex-start; }
+.hm-hi-kibi, .hm-stats, .hm-bubble, .hm-art, .hm-chips, .hm-mbar, .hm-go--desk { display: none; }
+.hm-card { margin: 0; position: relative; overflow: hidden; }
+@media (min-width: 900px) {
+  .hm { max-width: 1240px; gap: 26px; }
+  .hm-toprow { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: stretch; }
+  .hm-hi { position: relative; overflow: hidden; min-height: 220px; display: flex; align-items: center; padding: 32px 36px; border-radius: 30px; border: 1.5px solid var(--line); background: linear-gradient(120deg, #FFF3DD 0%, var(--white) 70%); }
+  .hm-hi-txt { padding-right: 190px; }
+  .hm-hi h1 { font-size: 46px; text-wrap: balance; }
+  .hm-hi-kibi { display: block; position: absolute; right: 34px; bottom: -4px; height: 92%; width: auto; pointer-events: none; }
+  .hm-bubble { display: inline-block; margin-top: 16px; background: var(--butter); border-radius: 18px 18px 18px 6px; padding: 10px 16px; font-size: 16px; font-weight: 500; }
+  .hm-bubble[hidden] { display: none; }
+
+  .hm-stats { display: block; border-radius: 30px; background: var(--white); border: 1.5px solid var(--line); padding: 20px 22px; }
+  .hm-stats h2 { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+  .hm-st { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 4px 12px; padding: 10px 0; border-top: 1.5px solid var(--line); color: var(--ink); text-decoration: none; }
+  .hm-st:first-of-type { border-top: 0; padding-top: 0; }
+  .hm-st:hover b { text-decoration: underline; }
+  .hm-st-ic { grid-row: span 2; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
+  .hm-st-ic img { width: 30px; height: 30px; object-fit: contain; }
+  .hm-st b { font-weight: 600; font-size: 16px; }
+  .hm-st small { color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+  .hm-st small.hm-st-sub { text-align: left; }
+  .hm-st-coins { grid-row: span 2; font-size: 26px; font-weight: 700; color: #7A5A00; font-variant-numeric: tabular-nums; }
+  .hm-st-bar { grid-column: 2 / 4; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .hm-st-bar i { display: block; height: 100%; border-radius: 999px; background: var(--ok, #2E9E6A); }
+
+  .hm-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .hm-card { min-height: 250px; transition: transform .18s ease, box-shadow .18s ease; }
+  .hm-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(59, 47, 47, .12); }
+  .hm-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .hm-c-tl, .hm-c-it { grid-column: span 3; min-height: 300px; }
+  .hm-c-race, .hm-c-kl, .hm-c-join { grid-column: span 2; }
+  .hm-c-tl { order: 1; } .hm-c-it { order: 2; } .hm-c-race { order: 3; } .hm-c-kl { order: 4; } .hm-c-join { order: 5; }
+  .hm-c-tl b, .hm-c-it b { font-size: 34px; }
+  .hm-body { position: relative; z-index: 1; gap: 10px; height: 100%; }
+  .hm-c-tl .hm-body, .hm-c-it .hm-body { max-width: 58%; }
+  .hm-c-race .hm-body, .hm-c-kl .hm-body { max-width: 68%; }
+  .hm-body .hm-go, .hm-body .hm-join { margin-top: auto; }
+  .hm-join { max-width: 340px; }
+  .hm-go--desk { display: inline-flex; }
+  .hm-art { display: block; position: absolute; pointer-events: none; transition: transform .25s ease; }
+  .hm-card:hover .hm-art { transform: translateY(-6px) rotate(-3deg); }
+  .hm-c-tl .hm-art { right: 36px; bottom: 18%; height: 62%; width: auto; }
+  .hm-c-it .hm-art { right: 24px; bottom: 0; height: 88%; width: auto; }
+  .hm-c-race .hm-art { right: 14px; bottom: 14px; width: 42%; }
+  .hm-c-kl .hm-art { right: 14px; bottom: 14px; width: 30%; }
+  .hm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hm-chips span { background: rgba(255, 255, 255, .7); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 500; color: #4A3D80; }
+  .hm-mbar { display: block; width: 100%; max-width: 280px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .65); overflow: hidden; }
+  .hm-mbar i { display: block; height: 100%; background: #B98A00; border-radius: 999px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .hm-hi h1 { font-size: 38px; }
+  .hm-hi-kibi { right: 16px; }
+  .hm-hi-txt { padding-right: 150px; }
+  .hm-c-tl b, .hm-c-it b { font-size: 30px; }
+  .hm-c-tl .hm-art { height: 38%; right: 20px; bottom: 20px; }
+  .hm-c-tl .hm-body { max-width: 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-card, .hm-art { transition: none; }
+  .hm-card:hover, .hm-card:hover .hm-art { transform: none; }
+}
